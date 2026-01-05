@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projectdocumentatie - Lost in Tra(i)nslation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+
+    <!-- TRAIN ANIMATION -->
+    <div class="train-track">
+      <div class="train">
+        <span class="engine"></span>
+        <span class="wagon"></span>
+        <span class="wagon"></span>
+        <span class="wagon"></span>
+      </div>
+    </div>
+
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="Home">
+        <span class="brand-badge">LT</span>
+        <span class="brand-title">Lost in Tra(i)nslation</span>
+      </a>
+
+      <div class="topbar-right">
+        <nav class="topnav" aria-label="Hoofdnavigatie">
+          <a class="btn btn-primary" href="resources.html">Procesverhaal</a>
+          <a class="btn btn-ghost" href="#weeks">Browse Weeks</a>
+        </nav>
+
+        <div class="meta">Dylan Skandirbek • Groep: 1GDM2</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>
+          Project Documentation —
+          <span class="pill">Lost in Tra(i)nslation</span>
+        </h1>
+
+        <p class="lead">
+          Een gestructureerd, week-per-week overzicht van research, design en prototyping.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-white" href="#weeks">Browse Weeks</a>
+          <a class="btn btn-primary" href="resources.html">Procesverhaal</a>
+          <a class="btn btn-dark"
+             href="assets/2526_PRRT_SkandirbekD_Projectdocs.zip"
+             download>
+            Download volledige projectdocumentatie (ZIP)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEKS -->
+    <section id="weeks" class="weeks" aria-label="Week overzicht">
+
+      <a class="week-card grad" href="week1.html">
+        <div class="week-icon">🔍</div>
+        <div>
+          <h3>Week 1</h3>
+          <p>Process and initial research.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad" href="week2.html">
+        <div class="week-icon">☁️</div>
+        <div>
+          <h3>Week 2</h3>
+          <p>Design explorations and Figma resources.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad2" href="week3.html">
+        <div class="week-icon">Ⅱ</div>
+        <div>
+          <h3>Week 3</h3>
+          <p>Research notes and outputs.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad2" href="week4.html">
+        <div class="week-icon">⚙️</div>
+        <div>
+          <h3>Week 4</h3>
+          <p>Prototyping and iterations.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad" href="week5.html">
+        <div class="week-icon">🧪</div>
+        <div>
+          <h3>Week 5</h3>
+          <p>User testing and feedback.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad" href="week6.html">
+        <div class="week-icon">🧍</div>
+        <div>
+          <h3>Week 6</h3>
+          <p>Refinements and assets.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad2" href="week7.html">
+        <div class="week-icon">📈</div>
+        <div>
+          <h3>Week 7</h3>
+          <p>Design handoff and links.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad2" href="week8.html">
+        <div class="week-icon">🏁</div>
+        <div>
+          <h3>Week 8</h3>
+          <p>Final reflections and conclusion prep.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad" href="week9.html">
+        <div class="week-icon">🧩</div>
+        <div>
+          <h3>Week 9</h3>
+          <p>Extra documentation.</p>
+        </div>
+      </a>
+
+      <a class="week-card grad2" href="week10.html">
+        <div class="week-icon">✅</div>
+        <div>
+          <h3>Week 10</h3>
+          <p>Final wrap-up.</p>
+        </div>
+      </a>
+
+    </section>
+
+    <!-- EXTRA SLOTTEKST -->
+    <p class="lead">
+      Deze website bundelt mijn volledige ontwerp- en denkproces,
+      van eerste experimenten tot het uiteindelijke eindresultaat.
+    </p>
+
+  </main>
+
+  <!-- FIXED FOOTER -->
+  <footer class="fixed-footer">
+    <div class="wrap fixed-footer-inner">
+      <div>© 2025 Projectdocumentatie | Lost in Tra(i)nslation Skandirbek Dylan</div>
+      <div>
+        <a href="https://github.com/Dylanrufati/projectdocs" target="_blank" rel="noopener">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Stagger animation voor week cards
+    const cards = document.querySelectorAll('.week-card');
+    cards.forEach((card, i) => {
+      setTimeout(() => {
+        card.classList.add('show');
+      }, 120 * i);
+    });
+  </script>
+
+  <a class="btn btn-dark"
+   href="assets/2526_PRRT_SkandirbekD_Projectdocs.zip"
+   download>
+  Download volledige projectdocumentatie (ZIP)
+</a>
+
+</body>
+</html>

@@ -1,0 +1,611 @@
+:root{
+  /* Dark vibe kleuren */
+  --bg: #0b0f16;
+  --panel: rgba(255,255,255,.04);
+  --panel-2: rgba(255,255,255,.06);
+  --border: rgba(255,255,255,.09);
+
+  --text: #e8eef7;
+  --muted: rgba(232,238,247,.68);
+
+  --accent: #9d7bff;              /* paars accent zoals je screenshot */
+  --accent2: #6d5cff;             /* iets blauwer paars voor diepte */
+  --accentGlow: rgba(157,123,255,.22);
+
+  --shadow: 0 20px 50px rgba(0,0,0,.55);
+  --radius-xl: 28px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --wrap: 1120px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, rgba(157,123,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 15% 0%, rgba(109,92,255,.10), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  padding-bottom: 72px;
+}
+
+/* BELANGRIJK: links niet blauw/onderlijnd */
+a{color:inherit;text-decoration:none}
+
+/* wrapper */
+.wrap{
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* Topbar */
+.topbar{
+  position: sticky;
+  top: 0;
+  background: rgba(11,15,22,.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  z-index: 20;
+}
+.topbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 16px 0;
+  gap: 16px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap: 14px;
+  min-width: 260px;
+}
+.brand-badge{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display:grid;
+  place-items:center;
+  font-weight: 900;
+  color:#0b0f16;
+  background: linear-gradient(135deg, var(--accent), rgba(255,255,255,.22));
+  box-shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+.brand-title{
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content:flex-end;
+}
+.meta{
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.topnav{
+  display:flex;
+  gap: 10px;
+  align-items:center;
+}
+
+/* Buttons (zelfde sizing als ervoor) */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.35);
+  border-color: rgba(157,123,255,.25);
+}
+.btn-primary{
+  color: var(--text);
+  border-color: rgba(157,123,255,.25);
+  background: linear-gradient(135deg, rgba(157,123,255,.30), rgba(109,92,255,.18));
+}
+.btn-ghost{
+  background: rgba(255,255,255,.02);
+}
+.btn-white{
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.10);
+}
+.btn-dark{
+  background: rgba(0,0,0,.35);
+  color: var(--text);
+  border-color: rgba(255,255,255,.08);
+}
+
+/* Hero (zelfde padding als ervoor) */
+.hero{
+  margin-top: 34px;
+  border-radius: var(--radius-xl);
+  padding: 64px 60px;                 /* <-- layout blijft gelijk */
+  color: var(--text);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(900px 600px at 30% 20%, rgba(157,123,255,.22), transparent 60%),
+    radial-gradient(800px 500px at 80% 70%, rgba(109,92,255,.14), transparent 60%),
+    rgba(255,255,255,.03);
+}
+.hero h1{
+  margin:0;
+  font-size: clamp(34px, 4.2vw, 56px);
+  line-height: 1.05;
+  font-weight: 950;
+  letter-spacing: -0.6px;
+}
+.pill{
+  display:inline-block;
+  background: rgba(157,123,255,.14);
+  border: 1px solid rgba(157,123,255,.18);
+  padding: 0 10px;
+  border-radius: 10px;
+}
+.lead{
+  margin-top: 14px;
+  max-width: 720px;
+  font-size: 18px;
+  color: var(--muted);
+}
+.hero-actions{
+  margin-top: 28px;
+  display:flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Weeks grid (zelfde grid als ervoor) */
+.weeks{
+  margin-top: 32px;
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));  /* <-- layout blijft gelijk */
+  gap: 18px;
+}
+.week-card{
+  border-radius: 22px;
+  padding: 18px;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.03);
+  display:flex;
+  gap: 14px;
+  align-items:flex-start;
+  min-height: 120px;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.week-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 26px 60px rgba(0,0,0,.60);
+  border-color: rgba(157,123,255,.22);
+}
+.week-icon{
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: rgba(157,123,255,.12);
+  border: 1px solid rgba(157,123,255,.14);
+  display:grid;
+  place-items:center;
+  font-size: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.week-card h3{ margin: 2px 0 6px; font-size: 20px; font-weight: 900; }
+.week-card p{ margin:0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+/* subtiele variatie per card (maar niet meer die felle gradients) */
+.grad{ background: radial-gradient(600px 240px at 20% 10%, rgba(157,123,255,.18), transparent 60%), rgba(255,255,255,.03); }
+.grad2{ background: radial-gradient(600px 240px at 80% 10%, rgba(109,92,255,.14), transparent 60%), rgba(255,255,255,.03); }
+
+/* Footer */
+.fixed-footer{
+  position: fixed;
+  left:0; right:0; bottom:0;
+  background: rgba(11,15,22,.78);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.fixed-footer-inner{
+  padding: 14px 22px;
+  display:flex;
+  justify-content:space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.fixed-footer a{
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Responsive (zelfde gedrag als eerder) */
+@media (max-width: 980px){
+  .weeks{ grid-template-columns: repeat(2, 1fr); }
+  .hero{ padding: 44px 26px; }
+}
+@media (max-width: 560px){
+  .weeks{ grid-template-columns: 1fr; }
+  .brand-title{ font-size: 18px; }
+  .meta{ white-space: normal; }
+}
+/* Week 10 gallery */
+.section-title{ margin-top: 26px; }
+.section-sub{ margin-top: -6px; margin-bottom: 14px; }
+
+.gallery{
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shot{
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(255,255,255,.03);
+  box-shadow: var(--shadow);
+}
+
+.shot-btn{
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.shot img{
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+  transition: transform .2s ease, opacity .2s ease;
+  opacity: .95;
+}
+
+.shot-btn:hover img{
+  transform: scale(1.02);
+  opacity: 1;
+}
+
+.shot figcaption{
+  padding: 12px 12px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.shot figcaption strong{ color: var(--text); }
+
+/* Lightbox */
+.lightbox{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 24px;
+}
+.lightbox.open{ display: flex; }
+
+.lightbox-img{
+  max-width: min(980px, 92vw);
+  max-height: 86vh;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 30px 90px rgba(0,0,0,.7);
+}
+
+.lightbox-close{
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+@media (max-width: 980px){
+  .gallery{ grid-template-columns: 1fr; }
+  .shot img{ height: auto; }
+}
+/* ===============================
+   BEAUTIFY PACK (safe overrides)
+   Plak helemaal onderaan style.css
+================================ */
+
+/* 1) Nettere basis: iets betere leesbaarheid + spacing */
+body{
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: .1px;
+}
+
+:root{
+  /* fijnere schaduwen + glow */
+  --shadow: 0 18px 55px rgba(0,0,0,.62);
+  --glow: 0 0 0 1px rgba(157,123,255,.12), 0 18px 70px rgba(157,123,255,.12);
+}
+
+/* 2) Topbar: strakker + subtiele lijn */
+.topbar{
+  background: rgba(11,15,22,.74);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+/* 3) Brand badge: subtieler, “premium” */
+.brand-badge{
+  box-shadow: var(--glow);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+/* 4) Buttons: iets chicer + duidelijkere states */
+.btn{
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+}
+.btn:hover{
+  border-color: rgba(157,123,255,.22);
+  background: rgba(157,123,255,.08);
+}
+.btn-primary{
+  background: linear-gradient(135deg, rgba(157,123,255,.34), rgba(109,92,255,.18));
+  border-color: rgba(157,123,255,.26);
+  box-shadow: 0 18px 55px rgba(157,123,255,.10);
+}
+.btn-white{
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.14);
+}
+.btn-dark{
+  background: rgba(0,0,0,.34);
+  border-color: rgba(255,255,255,.08);
+}
+
+/* 5) Hero: betere diepte + highlight rand */
+.hero{
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: var(--shadow);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: radial-gradient(800px 420px at 22% 30%, rgba(157,123,255,.22), transparent 55%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: inherit;
+  border: 1px solid rgba(157,123,255,.10);
+  pointer-events:none;
+}
+.hero-content{ position: relative; z-index: 1; }
+
+.hero h1{
+  text-shadow: 0 12px 34px rgba(0,0,0,.35);
+}
+.lead{
+  color: rgba(232,238,247,.70);
+}
+
+/* 6) Week cards: meer “glass” & strakker */
+.week-card{
+  background: rgba(255,255,255,.025);
+  border: 1px solid rgba(255,255,255,.085);
+  box-shadow: 0 26px 70px rgba(0,0,0,.55);
+}
+.week-card:hover{
+  border-color: rgba(157,123,255,.22);
+}
+.week-icon{
+  background: rgba(157,123,255,.10);
+  border: 1px solid rgba(157,123,255,.15);
+}
+
+/* 7) Content card: betere typografie (week pagina’s) */
+.content-card{
+  background: rgba(255,255,255,.022);
+  border: 1px solid rgba(255,255,255,.085);
+  box-shadow: 0 26px 70px rgba(0,0,0,.55);
+}
+.content-card h2{
+  letter-spacing: -0.2px;
+}
+
+/* 8) Week tabs: active state duidelijker (zonder extra HTML) */
+.week-tabs .btn{
+  background: rgba(255,255,255,.02);
+}
+.week-tabs .btn.btn-primary{
+  background: rgba(157,123,255,.16);
+  border-color: rgba(157,123,255,.28);
+  box-shadow: 0 16px 46px rgba(157,123,255,.10);
+}
+
+/* 9) Footer: iets zachter */
+.fixed-footer{
+  background: rgba(11,15,22,.80);
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+/* 10) Gallery cards (week10): chicer + betere captions */
+.shot{
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.085);
+  box-shadow: 0 26px 70px rgba(0,0,0,.55);
+}
+.shot img{
+  opacity: .98;
+}
+.shot figcaption{
+  color: rgba(232,238,247,.65);
+}
+/* ===============================
+   INDEX ANIMATIONS
+================================ */
+
+/* Hero intro */
+.hero{
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroIn .9s ease-out forwards;
+}
+
+@keyframes heroIn{
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Week cards stagger */
+.week-card{
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.week-card.show{
+  animation: cardIn .6s ease-out forwards;
+}
+
+@keyframes cardIn{
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===============================
+   TRAIN ANIMATION (index)
+================================ */
+
+.train-track{
+  position: relative;
+  height: 34px;
+  overflow: hidden;
+  background: linear-gradient(
+    to right,
+    rgba(157,123,255,.0),
+    rgba(157,123,255,.12),
+    rgba(157,123,255,.0)
+  );
+  margin-top: 6px;
+}
+
+/* Trein container */
+.train{
+  position: absolute;
+  left: -260px;
+  top: 8px;
+  display: flex;
+  gap: 6px;
+  animation: trainRide 4.2s ease-in-out forwards;
+}
+
+/* Engine */
+.train .engine{
+  width: 42px;
+  height: 16px;
+  border-radius: 4px 8px 8px 4px;
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent2)
+  );
+  box-shadow: 0 6px 18px rgba(157,123,255,.35);
+}
+
+/* Wagons */
+.train .wagon{
+  width: 32px;
+  height: 16px;
+  border-radius: 4px;
+  background: rgba(255,255,255,.22);
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+}
+
+/* Animation */
+@keyframes trainRide{
+  0%{
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10%{
+    opacity: 1;
+  }
+  90%{
+    opacity: 1;
+  }
+  100%{
+    transform: translateX(calc(100vw + 260px));
+    opacity: 0;
+  }
+}
+/* FIGMA + IPHONE EMBED */
+.figma-actions{
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.iphone-frame{
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.iphone-frame iframe{
+  width: 390px;   /* iPhone 16 width */
+  height: 844px;  /* iPhone 16 height */
+  border-radius: 36px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #000;
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.65),
+    0 0 0 6px rgba(255,255,255,.04);
+}
+
+@media (max-width: 480px){
+  .iphone-frame iframe{
+    width: 100%;
+    height: 70vh;
+    border-radius: 24px;
+  }
+}
